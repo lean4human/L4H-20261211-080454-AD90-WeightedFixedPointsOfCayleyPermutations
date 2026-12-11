@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every integer $n\\ge 1$,",
+      "id": "positive-length",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $[n]=\\{1,\\ldots,n\\}$. A Cayley permutation of length $n$ is a function $w\\colon[n]\\to[n]$ whose image is $[k]=\\{1,\\ldots,k\\}$ for some $1\\le k\\le n$. Write $\\operatorname{Cay}[n]$ for the set of all such functions and $w_i=w(i)$.",
+      "id": "cayley-domain-and-image",
+      "lean_fragment": "      let cayleyWords := (Finset.univ : Finset (Fin n → Fin n)).filter\n        (fun w => ∃ maxLetter : Fin n, ∀ a : Fin n,\n          (∃ j : Fin n, w j = a) ↔ a ≤ maxLetter)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n} w_i",
+      "id": "letter-total-over-length",
+      "lean_fragment": "      (Finset.sum cayleyWords (fun w =>\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun i => ((w i).val : ℚ) + 1))) /",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fixed-point set is $\\operatorname{fix}(w)=\\{i\\in[n]:w_i=i\\}$.\n\nProve that for every integer $n\\ge 1$,\n$$\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n} w_i\n=\n\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i\\in\\operatorname{fix}(w)}i.\n$$",
+      "id": "fixed-point-membership-and-weight",
+      "lean_fragment": "        (n : ℚ) =\n      Finset.sum cayleyWords (fun w =>\n        Finset.sum (Finset.univ.filter (fun i : Fin n => w i = i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 1$,\n$$\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n} w_i\n=\n\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i\\in\\operatorname{fix}(w)}i.\n$$",
+      "id": "second-equality",
+      "lean_fragment": "      (Finset.sum cayleyWords (fun w =>\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun i => ((w i).val : ℚ) + 1))) /\n        (n : ℚ) =\n      Finset.sum cayleyWords (fun w =>\n        Finset.sum (Finset.univ.filter (fun i : Fin n => w i = i))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82481d030fb663ed2f78576e6bedfad4e5490889",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the second equality for every positive length. It enumerates exactly the words whose letters form an initial segment and uses rational arithmetic for the division by length. The target records the conjectured equality in the positive direction.",
+      "credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab posed the two equalities in their journal article. This entry records the second equality of Conjecture Seven dot Four on printed page two hundred ninety-three.",
+      "motivation": "This question asks how the distribution of letters across all Cayley permutations of a fixed positive length is reflected in their fixed points. It compares the total of all letters divided by the length with the total of the one-based positions of their fixed points.",
+      "statement": "For each positive integer $n$, let $[n]=\\{1,\\ldots,n\\}$. A Cayley permutation of length $n$ is a function $w\\colon[n]\\to[n]$ whose image is $[k]=\\{1,\\ldots,k\\}$ for some $1\\le k\\le n$. Write $\\operatorname{Cay}[n]$ for the set of all such functions and $w_i=w(i)$. The fixed-point set is $\\operatorname{fix}(w)=\\{i\\in[n]:w_i=i\\}$.\n\nProve that for every integer $n\\ge 1$,\n$$\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n} w_i\n=\n\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i\\in\\operatorname{fix}(w)}i.\n$$",
+      "title": "Weighted fixed points of Cayley permutations"
+    },
+    "zh": {
+      "contribution": "形式化目标对每个正长度陈述第二个等式。它遍历像恰为正整数初始段的全部函数，在有理数中精确作除法，并按一基位置给每个不动点加权。",
+      "credit": "Giulio Cerbai、Anders Claesson、Dana C. Ernst 和 Hannah Golab 在期刊论文中提出这两个等式。本题对应原刊第二百九十三页猜想七点四的第二个等式。",
+      "motivation": "这道题考察固定正长度的全体凯莱排列中，字母的分布怎样反映在它们的不动点上。作者把所有字母的总和除以排列长度，再与所有不动点的一基位置总和作比较。",
+      "statement": "对每个正整数 $n$，记 $[n]=\\{1,\\ldots,n\\}$。长度为 $n$ 的凯莱排列是函数 $w\\colon[n]\\to[n]$，其像为 $[k]=\\{1,\\ldots,k\\}$，其中 $1\\le k\\le n$。记全体这类函数组成的集合为 $\\operatorname{Cay}[n]$，并记 $w_i=w(i)$。排列 $w$ 的不动点集为 $\\operatorname{fix}(w)=\\{i\\in[n]:w_i=i\\}$。\n\n证明对每个整数 $n\\ge 1$ 都有\n$$\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n} w_i\n=\n\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i\\in\\operatorname{fix}(w)}i.\n$$",
+      "title": "凯莱排列的加权不动点"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080454-AD90-WeightedFixedPointsOfCayleyPermutations",
+  "review_scope": {
+    "boundary_cases": "Zero length is outside the source quantifier. At length one the sole word has one fixed point of weight one and both sides equal one.",
+    "correspondence": {
+      "conclusion": "The sum of every letter in every word divided by the common length equals the sum of the one-based positions of all fixed points over the same words.",
+      "correspondence": "Adding one to each finite index recovers the paper’s labels. The two finite sums match the paper, with exact rational division by the length on the left and the fixed-point filter on the right.",
+      "definitions": "A Cayley permutation is a function from the positions to the available letters whose image is exactly an initial segment. A position is fixed when its letter equals its one-based position.",
+      "hypotheses": "The length is a positive integer. The summation set includes every admissible image size and each word occurs once.",
+      "reviewer": "site-review-FxnQy3JUBo5UQW8ufDZ0fo2tc6BZjVlCjCCBBPrZbgc",
+      "scope": "The authors announced both equalities explicitly. This target is the second equality, which only uses ordinary Cayley permutations. The first equality and the separately requested direct bijection concern the derivative of the primitive species.",
+      "source_statement": "The end of printed page two hundred ninety-two announces two conjectured equalities. The middle and right expressions of the chain on the following page give the second equality for all positive lengths."
+    },
+    "dependencies": "The paper gives the image convention in Section Three and the fixed-point convention beside the conjecture. The Lean target imports Mathlib for finite types, sums and rational arithmetic.",
+    "domains": "The length is a natural number. The finite types of positions and letters both have that length. Weights and division are evaluated in the rationals.",
+    "nonvacuity": "The word consisting entirely of ones belongs to the sum for every positive length. The identity word also belongs and attains the largest admissible maximum letter.",
+    "preparer": "site-publication-82481d030fb663ed2f78576e6bedfad4e5490889",
+    "reviewer": "site-review-FxnQy3JUBo5UQW8ufDZ0fo2tc6BZjVlCjCCBBPrZbgc",
+    "source_sha256": "9465a3f06fb80bb1751cbcedd2ec27266edfd238d0014bb5e4f44e8e3b87f9cc",
+    "target_digest": "bea5814a5821de4e874fed759ce577e724730af99815f6a12010678ca306a5fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Cerbai",
+      "Anders Claesson",
+      "Dana C. Ernst",
+      "Hannah Golab"
+    ],
+    "locator": "Section Seven, second equality of Conjecture Seven dot Four, printed page 293. The lead-in announcing two conjectured equalities is on printed page 292.",
+    "path": "README.md",
+    "prior_credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab proposed this equality as the second of two conjectured equalities at the end of Section Seven of their journal article.",
+    "revision": "82481d030fb663ed2f78576e6bedfad4e5490889",
+    "sha256": "9465a3f06fb80bb1751cbcedd2ec27266edfd238d0014bb5e4f44e8e3b87f9cc"
+  },
+  "source_digest": "9465a3f06fb80bb1751cbcedd2ec27266edfd238d0014bb5e4f44e8e3b87f9cc",
+  "sources": {
+    "README.md": {
+      "sha256": "9465a3f06fb80bb1751cbcedd2ec27266edfd238d0014bb5e4f44e8e3b87f9cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n : ℕ, 1 ≤ n →\n      let cayleyWords := (Finset.univ : Finset (Fin n → Fin n)).filter\n        (fun w => ∃ maxLetter : Fin n, ∀ a : Fin n,\n          (∃ j : Fin n, w j = a) ↔ a ≤ maxLetter)\n      (Finset.sum cayleyWords (fun w =>\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun i => ((w i).val : ℚ) + 1))) /\n        (n : ℚ) =\n      Finset.sum cayleyWords (fun w =>\n        Finset.sum (Finset.univ.filter (fun i : Fin n => w i = i))\n          (fun i => (i.val : ℚ) + 1))\n",
+    "state": "preparing",
+    "target_digest": "bea5814a5821de4e874fed759ce577e724730af99815f6a12010678ca306a5fc"
+  },
+  "target_id": "proposition"
+}

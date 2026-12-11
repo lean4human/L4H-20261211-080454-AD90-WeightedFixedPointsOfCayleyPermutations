@@ -24,6 +24,30 @@
           "value": "这个恒等式联系固定正长度的全体凯莱排列上的两个统计量。它把所有字母的总和除以长度所得的值表示为所有不动点位置之和。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero length is outside the source quantifier. At length one the sole word has one fixed point of weight one and both sides equal one.",
+        "correspondence": {
+          "conclusion": "The sum of every letter in every word divided by the common length equals the sum of the one-based positions of all fixed points over the same words.",
+          "correspondence": "Adding one to each finite index recovers the paper’s labels. The two finite sums match the paper, with exact rational division by the length on the left and the fixed-point filter on the right.",
+          "definitions": "A Cayley permutation is a function from the positions to the available letters whose image is exactly an initial segment. A position is fixed when its letter equals its one-based position.",
+          "hypotheses": "The length is a positive integer. The summation set includes every admissible image size and each word occurs once.",
+          "reviewer": "site-review-FxnQy3JUBo5UQW8ufDZ0fo2tc6BZjVlCjCCBBPrZbgc",
+          "scope": "The authors announced both equalities explicitly. This target is the second equality, which only uses ordinary Cayley permutations. The first equality and the separately requested direct bijection concern the derivative of the primitive species.",
+          "source_statement": "The end of printed page two hundred ninety-two announces two conjectured equalities. The middle and right expressions of the chain on the following page give the second equality for all positive lengths."
+        },
+        "dependencies": "The paper gives the image convention in Section Three and the fixed-point convention beside the conjecture. The Lean target imports Mathlib for finite types, sums and rational arithmetic.",
+        "domains": "The length is a natural number. The finite types of positions and letters both have that length. Weights and division are evaluated in the rationals.",
+        "evidence": {
+          "audit_sha256": "4028a7a1cc67438e19e26485edab662e9760d9bd99061d0d4dfd39681800fd59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "debf2ff667c9ea88c483282bb2f4a2ae408c39c0db2a52b95de4b4402522c09c"
+        },
+        "nonvacuity": "The word consisting entirely of ones belongs to the sum for every positive length. The identity word also belongs and attains the largest admissible maximum letter.",
+        "preparer": "site-publication-82481d030fb663ed2f78576e6bedfad4e5490889",
+        "reviewer": "site-review-FxnQy3JUBo5UQW8ufDZ0fo2tc6BZjVlCjCCBBPrZbgc",
+        "source_sha256": "9465a3f06fb80bb1751cbcedd2ec27266edfd238d0014bb5e4f44e8e3b87f9cc",
+        "target_digest": "bea5814a5821de4e874fed759ce577e724730af99815f6a12010678ca306a5fc"
+      },
       "source": {
         "authors": [
           "Giulio Cerbai",
@@ -37,7 +61,7 @@
         "revision": "82481d030fb663ed2f78576e6bedfad4e5490889",
         "sha256": "9465a3f06fb80bb1751cbcedd2ec27266edfd238d0014bb5e4f44e8e3b87f9cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bea5814a5821de4e874fed759ce577e724730af99815f6a12010678ca306a5fc"
     }
   }

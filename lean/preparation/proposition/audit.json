@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one is included and length zero is excluded, as in the source.",
+      "clause": "positive-length",
+      "conclusion": "The equality is required at every length satisfying the bound, in the direction of asserting the equality.",
+      "definitions": "A length is the number of positions in each word and also sets the upper bound on its alphabet.",
+      "dependencies": "The Lean binding only needs the natural number order and uses the corresponding rational length as divisor.",
+      "hypotheses": "The only outer hypothesis is that the length is at least one. This makes its rational image nonzero.",
+      "nonvacuity": "Each positive length has at least the constant word of ones, so its enumerated set is inhabited.",
+      "quantifiers": "The source says for all lengths at least one. Quantification over natural numbers with the displayed lower bound selects exactly the positive integers.",
+      "scope_and_credit": "The same positive-length quantifier governs the second equality that Cerbai, Claesson, Ernst and Golab conjectured.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest possible maximum gives the all-ones word. The largest possible maximum forces all available letters to occur.",
+      "clause": "cayley-domain-and-image",
+      "conclusion": "The exact image test includes precisely Cayley words, allowing repeated letters and disallowing gaps in the used alphabet. Each word is included once.",
+      "definitions": "Adding one to a finite index restores one-based numbering. A letter is realized by a position exactly when it lies at or below the chosen maximum.",
+      "dependencies": "The image test uses the finite function space, the order on finite indices and a filter for the image condition.",
+      "hypotheses": "Both positions and available letters have the same positive length. The finite maximum represents a positive letter no greater than the length.",
+      "nonvacuity": "The all-ones word satisfies the test at every positive length, and the identity word attains the maximum allowed by the length.",
+      "quantifiers": "For each admitted length the finite set ranges over all functions. For each function there must exist a maximum, and the image test applies to every letter.",
+      "scope_and_credit": "Section Three on printed page two hundred seventy-eight gives this definition for the four authors’ Cayley permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the letter total is one and the divisor is one. Zero is outside the specified range.",
+      "clause": "letter-total-over-length",
+      "conclusion": "The nested sums give the total of all letter values across all words and positions before division by the length.",
+      "definitions": "The rational value of a letter is its finite index increased by one. The divisor is the common word length.",
+      "dependencies": "Finite sums and rational division express the exact statistic. Each summand is cast before it is added.",
+      "hypotheses": "The admitted lengths are positive, and the same entire Cayley set is used in both sums of the equality.",
+      "nonvacuity": "At length two the words eleven, twelve and twenty-one have a combined letter total of eight, yielding four after division.",
+      "quantifiers": "The outer sum takes every admissible word at the fixed length. The inner sum ranges from the first through the last position.",
+      "scope_and_credit": "This normalized letter total is the middle expression of the conjecture as printed by Cerbai, Claesson, Ernst and Golab.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique word of length one contributes one. A word with no fixed positions contributes the empty sum.",
+      "clause": "fixed-point-membership-and-weight",
+      "conclusion": "The outer sum aggregates the weighted fixed points of every admissible word and counts each retained position once for that word.",
+      "definitions": "Equality of two finite indices is equivalent to equality of their one-based labels. Each retained label is the rational weight.",
+      "dependencies": "A filter on the finite set of positions and the value field increased by one implement the paper’s fixed-point convention.",
+      "hypotheses": "The test compares the letter and position of the same word at the same index, with both indices drawn from the same finite type.",
+      "nonvacuity": "The identity word contributes every position, so there are fixed points in the summation family at every positive length.",
+      "quantifiers": "For each admissible word the inner sum ranges over all positions at which its letter equals the position.",
+      "scope_and_credit": "The definition printed directly below Conjecture Seven dot Four belongs to the original article and supplies the rightmost statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one both sides give one. At length two both sides give four, including both attainable maxima.",
+      "clause": "second-equality",
+      "conclusion": "The Lean equality identifies the normalized total of letter values with the total of weighted positions filtered to fixed points, in the rationals.",
+      "definitions": "The two expressions use all Cayley words of the selected length, and letters and fixed positions use their original one-based values.",
+      "dependencies": "The complete proposition uses Mathlib finite summation and exact rational arithmetic. Its statement requires only ordinary Cayley words.",
+      "hypotheses": "The sole length hypothesis is positivity. The initial-segment condition selects the same summation set for each side.",
+      "nonvacuity": "The identity word and the constant word witness membership at each admitted length, even when the two witnesses coincide.",
+      "quantifiers": "The assertion holds uniformly for all positive lengths with no restriction on the largest letter of any individual word.",
+      "scope_and_credit": "The original paper announces two separate equalities. This item states the equality between the middle and right expressions, with credit to all four authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "debf2ff667c9ea88c483282bb2f4a2ae408c39c0db2a52b95de4b4402522c09c",
+  "repository": "lean4human/L4H-20261211-080454-AD90-WeightedFixedPointsOfCayleyPermutations",
+  "reviewer_operation": "site-review-FxnQy3JUBo5UQW8ufDZ0fo2tc6BZjVlCjCCBBPrZbgc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal explicitly announces two conjectured equalities on printed page two hundred ninety-two. The second equality on the following page compares the middle and right expressions for every positive length. The frozen manuscript includes both expressions in full, the complete domain and exact image rule from Section Three, and the fixed-point definition printed below the equality. The Lean proposition preserves the universal length quantifier, the unrestricted summation set, every one-based letter and position, the exact divisor and the positive equality. The first equality, involving primitive structures, is separately stated by the authors and lies outside the requested second equality.",
+  "source_digest": "9465a3f06fb80bb1751cbcedd2ec27266edfd238d0014bb5e4f44e8e3b87f9cc",
+  "target_id": "proposition"
+}
