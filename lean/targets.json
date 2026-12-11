@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080454-AD90-WeightedFixedPointsOfCayleyPermutations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $[n]=\\{1,\\ldots,n\\}$. A Cayley permutation of length $n$ is a function $w\\colon[n]\\to[n]$ whose image is $[k]=\\{1,\\ldots,k\\}$ for some $1\\le k\\le n$. Write $\\operatorname{Cay}[n]$ for the set of all such functions and $w_i=w(i)$. The fixed-point set is $\\operatorname{fix}(w)=\\{i\\in[n]:w_i=i\\}$.\n\nProve that for every integer $n\\ge 1$,\n$$\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n} w_i\n=\n\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i\\in\\operatorname{fix}(w)}i.\n$$",
+          "title": "Weighted fixed points of Cayley permutations",
+          "value": "This identity relates two statistics on all Cayley permutations of a prescribed positive length. It expresses the total of all letters divided by the length as the sum of the positions of all fixed points."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $[n]=\\{1,\\ldots,n\\}$。长度为 $n$ 的凯莱排列是函数 $w\\colon[n]\\to[n]$，其像为 $[k]=\\{1,\\ldots,k\\}$，其中 $1\\le k\\le n$。记全体这类函数组成的集合为 $\\operatorname{Cay}[n]$，并记 $w_i=w(i)$。排列 $w$ 的不动点集为 $\\operatorname{fix}(w)=\\{i\\in[n]:w_i=i\\}$。\n\n证明对每个整数 $n\\ge 1$ 都有\n$$\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n} w_i\n=\n\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i\\in\\operatorname{fix}(w)}i.\n$$",
+          "title": "凯莱排列的加权不动点",
+          "value": "这个恒等式联系固定正长度的全体凯莱排列上的两个统计量。它把所有字母的总和除以长度所得的值表示为所有不动点位置之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Cerbai",
+          "Anders Claesson",
+          "Dana C. Ernst",
+          "Hannah Golab"
+        ],
+        "locator": "Section Seven, second equality of Conjecture Seven dot Four, printed page 293. The lead-in announcing two conjectured equalities is on printed page 292.",
+        "path": "README.md",
+        "prior_credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab proposed this equality as the second of two conjectured equalities at the end of Section Seven of their journal article.",
+        "revision": "82481d030fb663ed2f78576e6bedfad4e5490889",
+        "sha256": "9465a3f06fb80bb1751cbcedd2ec27266edfd238d0014bb5e4f44e8e3b87f9cc"
+      },
+      "state": "preparing",
+      "target_digest": "bea5814a5821de4e874fed759ce577e724730af99815f6a12010678ca306a5fc"
+    }
+  }
 }
